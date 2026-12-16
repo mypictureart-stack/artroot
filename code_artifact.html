@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ART ROOT 아트루트 미술학원 | 통합 안내</title>
+  <meta name="description" content="나만의 생각을 만드는 시간, AI 시대 창의 융합 미술. 서울 서대문구 아트루트 미술학원 통합 안내 사이트입니다.">
+
+  <!-- Google Fonts (Noto Serif KR) & Pretendard CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF4E8',
+            creamDeep: '#F5ECDC',
+            outerBg: '#EFE7D8',
+            surface: '#FFFDF9',
+            borderWarm: '#E9DFCE',
+            crimson: '#A61B3C',
+            crimsonDark: '#871430',
+            crimsonSoft: '#FBECEF',
+            gold: '#B68C48',
+            goldBorder: '#C9A462',
+            goldSoft: '#FBF4E4',
+            leafBright: '#7AC423',
+            forest: '#2F5A24',
+            forestSoft: '#ECF4E8',
+            charcoal: '#24211E',
+            muted: '#69605A'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'serif'],
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          boxShadow: {
+            'app': '0 14px 44px rgba(36, 33, 30, 0.09)',
+            'card': '0 2px 14px rgba(36, 33, 30, 0.045)',
+            'nav': '0 -6px 24px rgba(36, 33, 30, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Pure-JS Client-side QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    html, body {
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #EFE7D8;
+      color: #24211E;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 탭 전환 애니메이션 */
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 가로 스크롤바 숨김 (모바일 상단 탭) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .qr-box img, .qr-box canvas {
+      margin: 0 auto;
+      display: block;
+      border-radius: 0.5rem;
+    }
+
+    /* 픽업 지도 도보 경로 애니메이션 & 아트루트 펄스 효과 */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .route-animated {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 0.9s linear infinite;
+    }
+    @keyframes pinPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.55;
+      }
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+    .artroot-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 1.8s ease-out infinite;
+    }
+
+    /* iOS 하단 안전 영역 여백 */
+    .pb-safe {
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-outerBg sm:py-6 sm:px-4">
+
+  <!-- =========================================================
+       모바일 퍼스트 메인 앱 컨테이너 (데스크톱 최대 540px 중앙 정렬)
+       ========================================================= -->
+  <div class="w-full max-w-[540px] min-h-screen sm:min-h-[840px] bg-cream shadow-app sm:rounded-[28px] sm:border sm:border-borderWarm relative flex flex-col overflow-x-hidden">
+
+    <!-- 상단 고정 브랜드 헤더 + 가로 6단 탭 네비게이션 -->
+    <div class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-borderWarm sm:rounded-t-[28px]">
+      <header class="px-4 sm:px-5 py-2.5 flex items-center justify-between">
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none min-h-[44px]">
+          <div class="logo-slot w-10 h-10 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-creamDeep border border-gold/40 shadow-sm"></div>
+          <div>
+            <span class="text-[15.5px] font-extrabold tracking-tight text-charcoal block leading-none">
+              ART <span class="text-crimson">ROOT</span> <span class="font-semibold text-[13.5px]">미술학원</span>
+            </span>
+            <span class="text-[11px] text-muted block mt-1" data-text="slogan">나만의 생각을 만드는 시간</span>
+          </div>
+        </button>
+
+        <button onclick="openQrModal()" class="min-h-[38px] flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-crimsonSoft text-crimson border border-crimson/20 text-xs font-bold hover:bg-crimson hover:text-white transition-colors" aria-label="QR 공유">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 20h.01"></path>
+          </svg>
+          <span>QR 공유</span>
+        </button>
+      </header>
+
+      <!-- 상단 6단 가로 탭 바 (모바일 스크롤 가능 / 데스크톱 중앙 균등 정렬) -->
+      <nav class="flex sm:grid sm:grid-cols-6 overflow-x-auto no-scrollbar px-2 border-t border-borderWarm/60" aria-label="상단 주요 메뉴">
+        <button onclick="switchTab('home')" data-nav="home" class="top-tab-btn relative shrink-0 px-3.5 sm:px-1 min-h-[40px] py-2 text-[12.5px] font-bold text-crimson transition-colors whitespace-nowrap">
+          <span>홈</span>
+          <span class="top-indicator absolute bottom-0 left-2 right-2 h-[2.5px] bg-crimson rounded-t-full"></span>
+        </button>
+        <button onclick="switchTab('curriculum')" data-nav="curriculum" class="top-tab-btn relative shrink-0 px-3.5 sm:px-1 min-h-[40px] py-2 text-[12.5px] font-medium text-muted hover:text-charcoal transition-colors whitespace-nowrap">
+          <span>수업·철학</span>
+          <span class="top-indicator hidden absolute bottom-0 left-2 right-2 h-[2.5px] bg-crimson rounded-t-full"></span>
+        </button>
+        <button onclick="switchTab('guide')" data-nav="guide" class="top-tab-btn relative shrink-0 px-3.5 sm:px-1 min-h-[40px] py-2 text-[12.5px] font-medium text-muted hover:text-charcoal transition-colors whitespace-nowrap">
+          <span>원생 안내</span>
+          <span class="top-indicator hidden absolute bottom-0 left-2 right-2 h-[2.5px] bg-crimson rounded-t-full"></span>
+        </button>
+        <button onclick="switchTab('makeup')" data-nav="makeup" class="top-tab-btn relative shrink-0 px-3.5 sm:px-1 min-h-[40px] py-2 text-[12.5px] font-medium text-muted hover:text-charcoal transition-colors whitespace-nowrap">
+          <span>보강 안내</span>
+          <span class="top-indicator hidden absolute bottom-0 left-2 right-2 h-[2.5px] bg-crimson rounded-t-full"></span>
+        </button>
+        <button onclick="switchTab('channels')" data-nav="channels" class="top-tab-btn relative shrink-0 px-3.5 sm:px-1 min-h-[40px] py-2 text-[12.5px] font-medium text-muted hover:text-charcoal transition-colors whitespace-nowrap">
+          <span>공지·채널</span>
+          <span class="top-indicator hidden absolute bottom-0 left-2 right-2 h-[2.5px] bg-crimson rounded-t-full"></span>
+        </button>
+        <button onclick="switchTab('contact')" data-nav="contact" class="top-tab-btn relative shrink-0 px-3.5 sm:px-1 min-h-[40px] py-2 text-[12.5px] font-medium text-muted hover:text-charcoal transition-colors whitespace-nowrap">
+          <span>문의·위치</span>
+          <span class="top-indicator hidden absolute bottom-0 left-2 right-2 h-[2.5px] bg-crimson rounded-t-full"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-1 px-4 sm:px-5 py-5 pb-28 sm:pb-12">
+
+      <!-- =====================================================
+           TAB 1: 홈 (Home)
+           ===================================================== -->
+      <section id="tab-home" class="tab-panel active space-y-5">
+
+        <!-- 공식 대표 배너 카드 -->
+        <div id="hero-banner-slot" class="rounded-3xl overflow-hidden shadow-card border border-gold/40 bg-creamDeep"></div>
+
+        <!-- 빠른 바로가기 벤토 그리드 (5종) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-crimson"></span>
+              <h2 class="font-serif text-[15.5px] font-bold text-charcoal">핵심 바로가기</h2>
+            </div>
+            <button onclick="switchTab('curriculum')" class="text-[11.5px] font-semibold text-crimson hover:underline">수업·철학 전체 보기 →</button>
+          </div>
+
+          <!-- 상단 2x2 카드 -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- 1. 교육철학 -->
+            <a data-bind="blogPhilosophyUrl" href="#" target="_blank" rel="noopener noreferrer"
+               class="min-h-[82px] bg-surface rounded-2xl p-3.5 border border-borderWarm shadow-card flex items-center gap-3 hover:border-crimson/40 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-goldSoft text-gold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[13px] font-bold text-charcoal block leading-tight">교육철학</span>
+                <span class="text-[11px] text-muted block mt-1">AI 시대 융합 미술 ↗</span>
+              </div>
+            </a>
+
+            <!-- 2. 매월 프로그램 안내 -->
+            <a data-bind="blogProgramUrl" href="#" target="_blank" rel="noopener noreferrer"
+               class="min-h-[82px] bg-surface rounded-2xl p-3.5 border border-borderWarm shadow-card flex items-center gap-3 hover:border-crimson/40 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-crimsonSoft text-crimson flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[13px] font-bold text-charcoal block leading-tight">매월 프로그램</span>
+                <span class="text-[11px] text-muted block mt-1">이달의 수업 안내 ↗</span>
+              </div>
+            </a>
+
+            <!-- 3. 시간표 안내 -->
+            <a data-bind="blogTimetableUrl" href="#" target="_blank" rel="noopener noreferrer"
+               class="min-h-[82px] bg-surface rounded-2xl p-3.5 border border-borderWarm shadow-card flex items-center gap-3 hover:border-crimson/40 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-forestSoft text-forest flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[13px] font-bold text-charcoal block leading-tight">시간표 안내</span>
+                <span class="text-[11px] text-muted block mt-1">정규 수업 시간표 ↗</span>
+              </div>
+            </a>
+
+            <!-- 4. 상시 보강 안내 -->
+            <button onclick="switchTab('makeup')"
+               class="min-h-[82px] bg-forestSoft/80 rounded-2xl p-3.5 border border-forest/25 shadow-card flex items-center gap-3 text-left hover:bg-forestSoft transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-crimson text-white text-[9.5px] font-bold leading-none">상시</span>
+                  <span class="text-[13px] font-bold text-forest leading-tight truncate">보강 안내</span>
+                </div>
+                <span class="text-[11px] text-forest/80 block mt-1">과정별 보강 시간 →</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- 5. 픽업 안내 지도 (와이드 카드) -->
+          <button onclick="goToPickupMap()"
+             class="w-full min-h-[62px] bg-surface hover:bg-forestSoft/50 rounded-2xl px-4 py-3.5 border border-forest/25 shadow-card flex items-center justify-between gap-3 text-left transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[13.5px] font-bold text-charcoal block leading-tight">픽업 안내 지도 보기</span>
+                <span class="text-[11px] text-forest font-medium block mt-0.5 truncate">가재울초·유치원·어린이집 도보 10분 안전 인솔</span>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-forestSoft text-forest border border-forest/20 text-[11px] font-bold shrink-0">지도 보기 →</span>
+          </button>
+        </div>
+
+        <!-- 아트루트 핵심 강점 4가지 -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-gold"></span>
+            <h2 class="font-serif text-[15.5px] font-bold text-charcoal">아트루트 핵심 안내</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm/90 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-crimsonSoft text-crimson flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-[13px] font-bold text-charcoal">AI 시대 창의 융합 미술</h3>
+                <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed break-keep">탄탄한 기본기 + 시·문학·실용 창작</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm/90 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-forestSoft text-forest flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-[13px] font-bold text-charcoal">유치·초등 &amp; 돌봄교실 픽업</h3>
+                <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed break-keep">하교·하원·교내 돌봄교실 안전 인솔</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm/90 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-goldSoft text-gold flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-[13px] font-bold text-charcoal">스케치북 불필요 · 재료 기본 제공</h3>
+                <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed break-keep">캔버스·만들기 재료 및 앞치마 학원 구비</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm/90 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-[#FEE500]/55 text-[#3C1E1E] flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-[13px] font-bold text-charcoal">평일 매 수업 등원 알림 카톡</h3>
+                <p class="text-[11.5px] text-muted mt-0.5 leading-relaxed break-keep">학원 전용 카톡으로 실시간 소통</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================
+           TAB 2: 수업·철학 (NEW Dedicated Philosophy & Curriculum Tab)
+           ===================================================== -->
+      <section id="tab-curriculum" class="tab-panel space-y-5">
+
+        <!-- 1. 교육철학 Featured Editorial Card -->
+        <div class="relative bg-surface rounded-3xl p-6 shadow-card border border-goldBorder/50 overflow-hidden space-y-4">
+          <!-- 갤러리 코너 프레임 장식 -->
+          <div class="absolute top-3 left-3 w-7 h-7 border-t-2 border-l-2 border-gold/60 pointer-events-none"></div>
+          <div class="absolute bottom-3 right-3 w-7 h-7 border-b-2 border-r-2 border-crimson/50 pointer-events-none"></div>
+
+          <div class="space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldSoft text-gold border border-gold/30 text-[11px] font-bold">
+              ART ROOT 교육철학
+            </span>
+            <h2 class="font-serif text-[20px] sm:text-[22px] font-bold text-charcoal leading-snug break-keep">
+              “나만의 생각을 만드는 시간<br><span class="text-crimson">AI 시대 창의 융합 미술</span>”
+            </h2>
+            <p class="text-[13px] text-muted leading-relaxed break-keep">
+              탄탄한 회화·조형 기본기 위에 시·문학·자연·실용 창작을 결합해, 단순 모방을 넘어 스스로 질문하고 설계하는 힘을 기르는 아트루트만의 통섭 미술 교육을 진행합니다.
+            </p>
+          </div>
+
+          <a data-bind="blogPhilosophyUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full min-h-[48px] py-3 px-4 rounded-xl bg-crimson text-white text-[13.5px] font-bold flex items-center justify-center gap-2 hover:bg-crimsonDark transition-colors shadow-sm">
+            <span>교육철학 전문 읽기 (블로그)</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 2. 매월 프로그램 안내 Card -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-crimsonSoft text-crimson flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-[16px] font-bold text-charcoal leading-tight">매월 프로그램 안내</h3>
+                <p class="text-[11.5px] text-muted mt-0.5">매월 네이버 블로그 정기 업데이트</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-crimsonSoft text-crimson text-[10.5px] font-bold shrink-0">매월 갱신</span>
+          </div>
+
+          <p class="text-[12.5px] text-muted leading-relaxed break-keep">
+            매달 진행되는 주제별 창작 프로젝트, 상세 커리큘럼 안내문 및 수업 소개 영상을 네이버 블로그에서 가장 빠르게 확인하실 수 있습니다.
+          </p>
+
+          <a data-bind="blogProgramUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full min-h-[46px] py-2.5 px-4 rounded-xl bg-cream border border-crimson/30 text-crimson text-[13px] font-bold flex items-center justify-center gap-1.5 hover:bg-crimson hover:text-white transition-colors">
+            <span>매월 프로그램 안내 바로가기</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 3. 정규 시간표 안내 Card -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-forestSoft text-forest flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-[16px] font-bold text-charcoal leading-tight">정규 시간표 안내</h3>
+                <p class="text-[11.5px] text-muted mt-0.5">유치 · 초등 · 중·고등 · 성인 취미반</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-forestSoft text-forest text-[10.5px] font-bold shrink-0">최신 시간표</span>
+          </div>
+
+          <p class="text-[12.5px] text-muted leading-relaxed break-keep">
+            연령별·과정별 최신 정규 수업 요일과 시간표를 네이버 블로그 시간표 게시판에서 바로 확인하실 수 있습니다.
+          </p>
+
+          <a data-bind="blogTimetableUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full min-h-[46px] py-2.5 px-4 rounded-xl bg-cream border border-forest/30 text-forest text-[13px] font-bold flex items-center justify-center gap-1.5 hover:bg-forest hover:text-white transition-colors">
+            <span>시간표 안내 바로가기</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 4. 과정별 커리큘럼 한눈에 보기 (4개 카드) -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-4 rounded-full bg-gold"></span>
+            <h2 class="font-serif text-[15.5px] font-bold text-charcoal">과정별 커리큘럼 한눈에 보기</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-surface rounded-2xl p-4 border border-borderWarm shadow-card space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-forestSoft text-forest text-[10.5px] font-bold">유치 · 초등</span>
+              <h3 class="text-[14px] font-bold text-charcoal">창의 융합 미술</h3>
+              <p class="text-[12px] text-muted leading-relaxed break-keep">
+                시·문학·실용 창작 결합 수업. 유치·초등 학원 픽업 및 교내 돌봄교실 픽업 지원.
+              </p>
+            </div>
+
+            <div class="bg-surface rounded-2xl p-4 border border-borderWarm shadow-card space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-crimsonSoft text-crimson text-[10.5px] font-bold">중 · 고등 · 입시</span>
+              <h3 class="text-[14px] font-bold text-charcoal">회화 심화 &amp; 입시</h3>
+              <p class="text-[12px] text-muted leading-relaxed break-keep">
+                드로잉·색채·입체 기본기 심화 및 목표에 맞춘 포트폴리오·입시 준비 과정.
+              </p>
+            </div>
+
+            <div class="bg-surface rounded-2xl p-4 border border-borderWarm shadow-card space-y-1.5">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-goldSoft text-gold text-[10.5px] font-bold">성인 취미미술</span>
+              <h3 class="text-[14px] font-bold text-charcoal">원장 직강 1:1 맞춤</h3>
+              <p class="text-[12px] text-muted leading-relaxed break-keep">
+                유화·수채화·아크릴·어반스케치·소묘·색연필화·민화 등 초보자도 편하게 시작.
+              </p>
+            </div>
+
+            <div class="bg-surface rounded-2xl p-4 border border-gold/40 shadow-card space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-goldSoft text-gold text-[10.5px] font-bold">계절별 운영</span>
+              <h3 class="text-[14px] font-bold text-charcoal">계절별 원데이 클래스</h3>
+              <p class="text-[12px] text-muted leading-relaxed break-keep">
+                계절별 별도 지정 운영. 자세한 일정은 블로그 내 공지문을 참조해 주세요.
+              </p>
+              <a data-bind="blogUrl" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11.5px] font-bold text-crimson hover:underline">
+                <span>블로그 공지 보기 ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================
+           TAB 3: 원생 안내 (Student Guide & Interactive Pickup Map)
+           ===================================================== -->
+      <section id="tab-guide" class="tab-panel space-y-5">
+
+        <!-- Section 1: 인터랙티브 픽업 안내 지도 -->
+        <div id="pickup-map-section" class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-crimsonSoft text-crimson flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-serif text-base font-bold text-charcoal leading-tight">아트루트 픽업 안내</h2>
+                <p class="text-[11.5px] text-muted mt-0.5 break-keep">하교, 하원, 돌봄 학생을 아트루트로 인솔합니다.</p>
+              </div>
+            </div>
+            <button onclick="openPickupZoomModal()" class="min-h-[34px] px-2.5 py-1.5 rounded-xl bg-cream border border-borderWarm text-[11px] font-bold text-charcoal hover:border-crimson/40 hover:text-crimson transition-colors shrink-0 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>지도 크게 보기</span>
+            </button>
+          </div>
+
+          <!-- 픽업 지도 슬롯 (./pickup-map.png 또는 인터랙티브 SVG 지도) -->
+          <div class="rounded-2xl overflow-hidden border border-gold/40 bg-cream shadow-sm relative">
+            <div id="pickup-map-slot" class="w-full"></div>
+          </div>
+
+          <!-- 선택된 기관 도보 경로 안내 바 -->
+          <div class="px-3.5 py-2.5 rounded-xl bg-cream border border-borderWarm flex items-center justify-between gap-2 text-xs">
+            <span class="text-muted break-keep" id="pickup-status-text">아래 기관이나 지도 핀을 누르면 아트루트까지의 도보 경로를 확인할 수 있어요.</span>
+            <span id="pickup-status-badge" class="hidden px-2 py-0.5 rounded-full bg-forestSoft text-forest text-[10.5px] font-bold shrink-0">안전 인솔</span>
+          </div>
+
+          <!-- 픽업 가능 기관 선택 칩 -->
+          <div class="space-y-2">
+            <p class="text-[11.5px] font-bold text-charcoal">주요 픽업 가능 기관 <span class="font-normal text-muted">(터치하여 도보 경로 확인)</span></p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="selectPickupLocation('gajaeul-elem')" data-loc="gajaeul-elem" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">가재울 초등학교 돌봄·하원·정문</button>
+              <button type="button" onclick="selectPickupLocation('gajaeul-kinder')" data-loc="gajaeul-kinder" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">가재울 병설 유치원</button>
+              <button type="button" onclick="selectPickupLocation('gajaeul-daycare')" data-loc="gajaeul-daycare" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">가재울 어린이집</button>
+              <button type="button" onclick="selectPickupLocation('garam')" data-loc="garam" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">가람 어린이집</button>
+              <button type="button" onclick="selectPickupLocation('goun')" data-loc="goun" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">고운 햇살 어린이집</button>
+              <button type="button" onclick="selectPickupLocation('joeun')" data-loc="joeun" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">조은 유치원 후문 · 늘품 자연</button>
+              <button type="button" onclick="selectPickupLocation('dongbang')" data-loc="dongbang" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">동방 어린이집</button>
+              <button type="button" onclick="selectPickupLocation('saena')" data-loc="saena" class="pickup-chip px-2.5 py-1.5 rounded-full bg-cream border border-borderWarm text-[11.5px] font-semibold text-charcoal hover:border-crimson/50 transition-colors">새나 유치원(어린이집)</button>
+            </div>
+          </div>
+
+          <!-- 픽업 범위 요약 안내 박스 -->
+          <div class="p-3.5 rounded-2xl bg-forestSoft border border-forest/20">
+            <p class="text-[11.5px] text-charcoal/90 leading-relaxed break-keep">
+              가재울 초등학교 돌봄·하원·정문, 가재울 병설 유치원, 가재울 어린이집, 가람 어린이집, 고운 햇살 어린이집, 늘품 자연 어린이집, 동방 어린이집, 새나 유치원(어린이집), 조은 유치원 후문 외 <strong class="text-forest">도보 10분 거리는 모두 픽업 가능합니다.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Section 2: 준비물 및 재료 안내 -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-crimsonSoft text-crimson flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+              </svg>
+            </div>
+            <h2 class="font-serif text-base font-bold text-charcoal">준비물 및 재료 안내</h2>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm/90 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-crimson text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <div>
+                <h3 class="text-[13.5px] font-bold text-charcoal">개인 스케치북 불필요 · 캔버스/만들기 기본 제공</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed break-keep">
+                  개인 스케치북은 필요 없습니다(학원은 스케치북을 사용하지 않습니다). <strong>캔버스 및 만들기 재료도 기본 제공</strong>합니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm/90 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-crimson text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <div>
+                <h3 class="text-[13.5px] font-bold text-charcoal">앞치마 학원 구비</h3>
+                <p class="text-xs text-muted mt-1 leading-relaxed break-keep">
+                  앞치마는 학원에 준비되어 있어 가볍게 등원하시면 됩니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-goldSoft border border-gold/40 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <div>
+                <h3 class="text-[13.5px] font-bold text-charcoal">개인 수채화 재료 (초등·중·고등)</h3>
+                <p class="text-xs text-charcoal/85 mt-1 leading-relaxed break-keep">
+                  초등·중·고등 과정은 <strong>등원 약 4~5개월 차에 개인 수채화 재료만 별도 구매</strong>합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: 소통 및 등원 알림 -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-[#FEE500]/55 text-[#3C1E1E] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.477 3 2 6.463 2 10.73c0 2.75 1.816 5.163 4.544 6.53-.197.736-.716 2.668-.82 3.08-.128.508.187.501.394.364.162-.108 2.578-1.747 3.62-2.454.725.106 1.482.163 2.262.163 5.523 0 10-3.463 10-7.683C22 6.463 17.523 3 12 3z"/>
+              </svg>
+            </div>
+            <h2 class="font-serif text-base font-bold text-charcoal">소통 및 등원 알림</h2>
+          </div>
+
+          <ul class="space-y-2 text-[13px] text-charcoal leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimson mt-2 shrink-0"></span>
+              <span class="break-keep">학원 카카오톡 전용계정(<strong><span data-text="kakaoAccount">myliveart@naver.com</span></strong>)으로 원활하게 소통합니다.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimson mt-2 shrink-0"></span>
+              <span class="break-keep">평일 매 수업마다 <strong>등원 알림 카카오톡</strong>을 발송합니다.</span>
+            </li>
+          </ul>
+
+          <button onclick="openKakaoConnection()"
+             class="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#FEE500] text-[#191919] text-[13px] font-bold flex items-center justify-center gap-2 hover:brightness-95 transition-all shadow-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3C6.477 3 2 6.463 2 10.73c0 2.75 1.816 5.163 4.544 6.53-.197.736-.716 2.668-.82 3.08-.128.508.187.501.394.364.162-.108 2.578-1.747 3.62-2.454.725.106 1.482.163 2.262.163 5.523 0 10-3.463 10-7.683C22 6.463 17.523 3 12 3z"/>
+            </svg>
+            <span>학원 카카오톡 연결하기 (myliveart@naver.com)</span>
+          </button>
+        </div>
+
+        <!-- Section 4: 수강료 결제 안내 (4-badge grid) -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-goldSoft text-gold flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+            </div>
+            <h2 class="font-serif text-base font-bold text-charcoal">수강료 결제 안내</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm">
+              <span class="text-[10.5px] font-semibold text-crimson">모바일 지역화폐</span>
+              <h3 class="text-[14px] font-bold text-charcoal mt-1">서울페이</h3>
+              <p class="text-[11px] text-muted mt-0.5">Seoul Pay 결제 가능</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm">
+              <span class="text-[10.5px] font-semibold text-crimson">간편 결제</span>
+              <h3 class="text-[14px] font-bold text-charcoal mt-1">제로페이</h3>
+              <p class="text-[11px] text-muted mt-0.5">Zero Pay 결제 가능</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cream border border-borderWarm">
+              <span class="text-[10.5px] font-semibold text-crimson">교육비 전용</span>
+              <h3 class="text-[14px] font-bold text-charcoal mt-1">신한캠퍼스 페이</h3>
+              <p class="text-[11px] text-muted mt-0.5">Shinhan Campus Pay</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-goldSoft border border-gold/40">
+              <span class="text-[10.5px] font-semibold text-gold">비대면 결제</span>
+              <h3 class="text-[13px] font-bold text-charcoal mt-1 leading-snug">카카오톡 비대면 결제창 전송</h3>
+              <p class="text-[11px] text-muted mt-1 leading-snug break-keep">학원 카카오톡 채팅창으로 전송 요청 시</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================
+           TAB 4: 보강 안내 (Dedicated Makeup Class Schedule Tab)
+           ===================================================== -->
+      <section id="tab-makeup" class="tab-panel space-y-5">
+
+        <!-- 보태니컬 포스터 감성 헤더 카드 -->
+        <div class="relative bg-surface rounded-3xl px-5 pt-7 pb-6 shadow-card border border-goldBorder/50 overflow-hidden text-center">
+          <!-- 상단 좌/우 올리브 잎 수채화 SVG 장식 -->
+          <svg class="absolute top-0 left-0 w-24 h-24 pointer-events-none opacity-85" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-4 -4 L38 38" stroke="#8C6239" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M36 36 L44 44" stroke="#B68C48" stroke-width="4.8" stroke-linecap="round"/>
+            <path d="M43 43 C49 45, 52 50, 54 55 C48 53, 44 50, 42 44 Z" fill="#5A4634"/>
+            <ellipse cx="18" cy="48" rx="9" ry="5" transform="rotate(-25 18 48)" fill="#7AC423" opacity="0.45"/>
+            <ellipse cx="10" cy="64" rx="8" ry="4.5" transform="rotate(15 10 64)" fill="#2F5A24" opacity="0.45"/>
+            <ellipse cx="52" cy="14" rx="8" ry="4.5" transform="rotate(35 52 14)" fill="#7AC423" opacity="0.45"/>
+            <ellipse cx="68" cy="20" rx="7" ry="4" transform="rotate(-15 68 20)" fill="#2F5A24" opacity="0.4"/>
+          </svg>
+          <svg class="absolute top-0 right-0 w-24 h-24 pointer-events-none opacity-85" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M114 -4 L72 38" stroke="#8C6239" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M74 36 L66 44" stroke="#B68C48" stroke-width="4.8" stroke-linecap="round"/>
+            <path d="M67 43 C61 45, 58 50, 56 55 C62 53, 66 50, 68 44 Z" fill="#5A4634"/>
+            <ellipse cx="92" cy="48" rx="9" ry="5" transform="rotate(25 92 48)" fill="#7AC423" opacity="0.45"/>
+            <ellipse cx="100" cy="64" rx="8" ry="4.5" transform="rotate(-15 100 64)" fill="#2F5A24" opacity="0.45"/>
+            <ellipse cx="58" cy="14" rx="8" ry="4.5" transform="rotate(-35 58 14)" fill="#7AC423" opacity="0.45"/>
+            <ellipse cx="42" cy="20" rx="7" ry="4" transform="rotate(15 42 20)" fill="#2F5A24" opacity="0.4"/>
+          </svg>
+
+          <div class="relative z-10 space-y-3">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-crimson text-white text-xs font-bold tracking-wide shadow-sm">
+              상시 보강 수업 안내
+            </span>
+
+            <h2 class="font-serif text-[25px] sm:text-[28px] font-bold text-forest tracking-tight leading-snug">
+              보강은 좋은 습관입니다
+            </h2>
+
+            <div class="flex items-center justify-center gap-2 py-0.5">
+              <span class="w-12 h-[1px] bg-goldBorder"></span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-goldBorder"></span>
+              <span class="w-12 h-[1px] bg-goldBorder"></span>
+            </div>
+
+            <div class="mx-auto max-w-[420px] px-4 py-3 rounded-2xl bg-goldSoft/90 border border-goldBorder/35 space-y-1">
+              <p class="text-[13.5px] font-bold text-charcoal break-keep">
+                잠시 쉬어가도 괜찮아요, 나만의 작업 리듬을 이어가요
+              </p>
+              <p class="text-[11.5px] text-muted leading-relaxed break-keep">
+                결석으로 끊긴 흐름을 보강으로 채우면 실력과 자신감이 차곡차곡 쌓입니다
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 인터랙티브 과정 필터 -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5" role="tablist" aria-label="보강 과정 필터">
+          <button type="button" onclick="filterMakeup('all')" data-filter="all" class="makeup-filter-btn px-3.5 py-2 rounded-full bg-forest text-white text-xs font-bold shadow-sm transition-colors">
+            전체
+          </button>
+          <button type="button" onclick="filterMakeup('adult')" data-filter="adult" class="makeup-filter-btn px-3.5 py-2 rounded-full bg-surface border border-borderWarm text-charcoal text-xs font-semibold hover:border-forest/40 transition-colors">
+            성인 취미반
+          </button>
+          <button type="button" onclick="filterMakeup('kinder')" data-filter="kinder" class="makeup-filter-btn px-3.5 py-2 rounded-full bg-surface border border-borderWarm text-charcoal text-xs font-semibold hover:border-forest/40 transition-colors">
+            유치 과정
+          </button>
+          <button type="button" onclick="filterMakeup('elem')" data-filter="elem" class="makeup-filter-btn px-3.5 py-2 rounded-full bg-surface border border-borderWarm text-charcoal text-xs font-semibold hover:border-forest/40 transition-colors">
+            초등 과정
+          </button>
+          <button type="button" onclick="filterMakeup('midhigh')" data-filter="midhigh" class="makeup-filter-btn px-3.5 py-2 rounded-full bg-surface border border-borderWarm text-charcoal text-xs font-semibold hover:border-forest/40 transition-colors">
+            중·고등 과정
+          </button>
+        </div>
+
+        <!-- 4개 과정별 상시 보강 시간표 카드 -->
+        <div id="makeup-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-3.5 gap-y-6 pt-2">
+
+          <!-- 1) 성인 취미반 -->
+          <div data-course="adult" class="makeup-card relative bg-surface rounded-2xl border-2 border-goldBorder px-4 pt-7 pb-5 shadow-card">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-crimson text-white text-[13.5px] font-bold shadow-sm whitespace-nowrap">
+              성인 취미반
+            </div>
+            <ul class="space-y-2 text-[13.5px] text-charcoal font-medium leading-snug">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span><strong>오전:</strong> 월·수·목·금 오전 10:00</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span><strong>저녁:</strong> 월·화·금 오후 7:00</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span><strong>일요일:</strong> 오후 1:00</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 2) 유치 과정 -->
+          <div data-course="kinder" class="makeup-card relative bg-surface rounded-2xl border-2 border-goldBorder px-4 pt-7 pb-5 shadow-card">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-crimson text-white text-[13.5px] font-bold shadow-sm whitespace-nowrap">
+              유치 과정
+            </div>
+            <ul class="space-y-2 text-[13.5px] text-charcoal font-medium leading-snug">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span><strong>평일:</strong> 오후 4:10 시작반</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span><strong>토요일:</strong> 오전 10:10</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3) 초등 과정 -->
+          <div data-course="elem" class="makeup-card relative bg-surface rounded-2xl border-2 border-goldBorder px-4 pt-7 pb-5 shadow-card">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-crimson text-white text-[13.5px] font-bold shadow-sm whitespace-nowrap">
+              초등 과정
+            </div>
+            <ul class="space-y-2 text-[13.5px] text-charcoal font-medium leading-snug">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span class="break-keep"><strong>저학년:</strong> 평일(문의) · 토·일 오후 3:00</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span class="break-keep"><strong>고학년:</strong> 평일(문의) · 토·일 오후 1:00, 3:00</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 4) 중·고등 과정 -->
+          <div data-course="midhigh" class="makeup-card relative bg-surface rounded-2xl border-2 border-goldBorder px-4 pt-7 pb-5 shadow-card">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-crimson text-white text-[13.5px] font-bold shadow-sm whitespace-nowrap">
+              중·고등 과정
+            </div>
+            <ul class="space-y-2 text-[13.5px] text-charcoal font-medium leading-snug">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span><strong>평일:</strong> 오후 6:00, 7:00</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0"></span>
+                <span class="break-keep"><strong>토:</strong> 오후 1:00, 3:00 · <strong>일:</strong> 오후 1:00</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- 신청 방법 카드 (딥 보태니컬 그린 배너) -->
+        <div class="bg-forest text-white rounded-3xl p-5 shadow-card space-y-4">
+          <div class="text-center space-y-1">
+            <p class="text-[13.5px] font-bold leading-snug break-keep">
+              신청 방법: 카카오톡 학원 계정 또는 학원 데스크 선생님께 직접 신청
+            </p>
+            <p class="text-[11.5px] text-white/80">
+              아트루트 미술학원 · ART ROOT | 문의: <span data-text="phone">010-5665-1011</span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="openKakaoConnection()"
+               class="min-h-[46px] py-3 px-4 rounded-xl bg-[#FEE500] text-[#191919] text-[12.5px] font-bold flex items-center justify-center gap-1.5 hover:brightness-95 transition-all">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.477 3 2 6.463 2 10.73c0 2.75 1.816 5.163 4.544 6.53-.197.736-.716 2.668-.82 3.08-.128.508.187.501.394.364.162-.108 2.578-1.747 3.62-2.454.725.106 1.482.163 2.262.163 5.523 0 10-3.463 10-7.683C22 6.463 17.523 3 12 3z"/>
+              </svg>
+              <span>카카오톡으로 보강 신청</span>
+            </button>
+
+            <a data-bind="telLink" href="tel:010-5665-1011"
+               class="min-h-[46px] py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-[12.5px] font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>전화 문의 (010-5665-1011)</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =====================================================
+           TAB 5: 공지·채널 (Notices & Official Channels)
+           ===================================================== -->
+      <section id="tab-channels" class="tab-panel space-y-5">
+
+        <!-- 블로그 핵심 공지 바로가기 -->
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-4 rounded-full bg-crimson"></span>
+            <h2 class="font-serif text-base font-bold text-charcoal">블로그 핵심 안내</h2>
+          </div>
+
+          <a data-bind="blogProgramUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-3.5 bg-crimson text-white rounded-2xl p-4 shadow-card hover:bg-crimsonDark transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="text-[10.5px] font-semibold text-white/80 block">매월 업데이트</span>
+              <h3 class="text-[14.5px] font-bold leading-snug">매월 프로그램 안내</h3>
+              <p class="text-[11.5px] text-white/85 mt-0.5 break-keep">매달 진행되는 수업 커리큘럼과 공지 확인</p>
+            </div>
+            <svg class="w-4 h-4 text-white/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+
+          <a data-bind="blogTimetableUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-3.5 bg-surface rounded-2xl p-4 shadow-card border border-borderWarm hover:border-crimson/40 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-forestSoft text-forest flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-[14.5px] font-bold text-charcoal leading-snug">시간표 안내</h3>
+              <p class="text-[11.5px] text-muted mt-0.5 break-keep">유치·초등·중고등·성인 취미반 정규 시간표</p>
+            </div>
+            <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+
+          <a data-bind="blogPhilosophyUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-3.5 bg-surface rounded-2xl p-4 shadow-card border border-borderWarm hover:border-crimson/40 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-goldSoft text-gold flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-[14.5px] font-bold text-charcoal leading-snug">교육철학</h3>
+              <p class="text-[11.5px] text-muted mt-0.5 break-keep">AI 시대 창의 융합 미술 교육 이야기</p>
+            </div>
+            <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+
+          <a data-bind="blogUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-3.5 bg-surface rounded-2xl p-4 shadow-card border border-borderWarm hover:border-crimson/40 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-[#03C75A]/12 text-[#03C75A] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-[14.5px] font-bold text-charcoal leading-snug">네이버 블로그 전체 보기</h3>
+              <p class="text-[11.5px] text-muted mt-0.5 break-keep">수업 기록, 작품 아카이브 및 전체 공지</p>
+            </div>
+            <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 계절별 원데이 클래스 안내 카드 -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-gold"></span>
+              <h2 class="font-serif text-base font-bold text-charcoal">계절별 원데이 클래스 안내</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-gold text-[11px] font-bold">계절별 지정</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-goldSoft/70 border border-gold/30 space-y-3">
+            <p class="text-xs text-charcoal/90 leading-relaxed break-keep">
+              원데이 클래스는 <strong>계절별로 별도 지정하여 운영</strong>합니다. 자세한 일정은 <strong>블로그 내 공지문</strong>을 참조해 주세요.
+            </p>
+            <a data-bind="blogUrl" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface border border-gold/40 text-xs font-bold text-crimson hover:bg-crimson hover:text-white transition-colors">
+              <span>블로그 공지문 확인하기</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 공식 SNS 채널 -->
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-4 rounded-full bg-gold"></span>
+            <h2 class="font-serif text-base font-bold text-charcoal">공식 SNS 채널</h2>
+          </div>
+
+          <!-- 인스타그램 @artroot2017 -->
+          <a data-bind="instagramUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-3.5 bg-surface rounded-2xl p-4 shadow-card border border-borderWarm hover:border-crimson/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-[#E1306C]/10 text-[#E1306C] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h4 class="text-[14.5px] font-bold text-charcoal">인스타그램</h4>
+                <span class="text-[11.5px] font-bold text-crimson">@<span data-text="instagramId">artroot2017</span></span>
+              </div>
+              <p class="text-xs text-muted mt-0.5 leading-snug">아이들의 생생한 작품과 따뜻한 화실 일상</p>
+            </div>
+            <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+
+          <!-- 원장님의 유튜브 채널: 아이언맨 미술쌤 -->
+          <a data-bind="youtubeUrl" href="#" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-3.5 bg-surface rounded-2xl p-4 shadow-card border border-borderWarm hover:border-crimson/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-[#FF0000]/10 text-[#FF0000] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-crimsonSoft text-crimson text-[10px] font-bold">원장님의 유튜브 채널</span>
+                <h4 class="text-[14.5px] font-bold text-charcoal">아이언맨 미술쌤</h4>
+              </div>
+              <p class="text-xs text-muted mt-1 leading-snug break-keep">
+                아트루트 원장님이 직접 운영하는 유튜브 채널입니다. 수업 현장과 미술 이야기를 영상으로 만나보세요.
+              </p>
+            </div>
+            <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- =====================================================
+           TAB 6: 문의·위치 (Contact, Location & Printable QR Code)
+           ===================================================== -->
+      <section id="tab-contact" class="tab-panel space-y-5">
+
+        <!-- 오시는 길 카드 -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-forest"></span>
+              <h2 class="font-serif text-base font-bold text-charcoal">오시는 길</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-forestSoft text-forest text-[11px] font-bold shrink-0">무료 주차 가능</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-cream border border-borderWarm space-y-3">
+            <div class="text-[13.5px] text-charcoal leading-snug">
+              <strong class="block">서울 서대문구 모래내로15길 68, 2층</strong>
+              <span class="block text-xs text-muted mt-1">ART ROOT 미술학원 (건물 내 무료 주차 가능)</span>
+            </div>
+
+            <button onclick="copyAddress()" class="w-full min-h-[42px] py-2 rounded-xl bg-surface border border-borderWarm text-xs font-bold text-charcoal hover:bg-goldSoft transition-colors">
+              주소 복사하기
+            </button>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a data-bind="naverMapUrl" href="#" target="_blank" rel="noopener noreferrer"
+                 class="min-h-[44px] py-2.5 rounded-xl bg-[#03C75A]/12 text-[#029E47] text-xs font-bold flex items-center justify-center hover:bg-[#03C75A]/20 transition-colors">
+                네이버 지도 열기
+              </a>
+              <a data-bind="kakaoMapUrl" href="#" target="_blank" rel="noopener noreferrer"
+                 class="min-h-[44px] py-2.5 rounded-xl bg-[#FEE500]/55 text-[#3C1E1E] text-xs font-bold flex items-center justify-center hover:bg-[#FEE500]/75 transition-colors">
+                카카오맵 열기
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 빠른 문의 카드 -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-3">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-1.5 h-4 rounded-full bg-crimson"></span>
+            <h2 class="font-serif text-base font-bold text-charcoal">직접 문의</h2>
+          </div>
+
+          <a data-bind="telLink" href="tel:010-5665-1011"
+             class="w-full min-h-[54px] p-4 rounded-2xl bg-cream border border-borderWarm flex items-center justify-between hover:border-crimson/40 transition-colors">
+            <div>
+              <span class="text-[11px] font-semibold text-crimson block">전화 상담</span>
+              <span class="text-[15.5px] font-bold text-charcoal tracking-wide block mt-0.5" data-text="phone">010-5665-1011</span>
+            </div>
+            <span class="px-3.5 py-2 rounded-xl bg-crimson text-white text-xs font-bold shrink-0">전화 걸기</span>
+          </a>
+
+          <button onclick="openKakaoConnection()"
+             class="w-full min-h-[54px] p-4 rounded-2xl bg-[#FEE500]/35 border border-[#FEE500] flex items-center justify-between text-left hover:bg-[#FEE500]/50 transition-colors">
+            <div>
+              <span class="text-[11px] font-bold text-[#3C1E1E] block">카카오톡 학원 전용계정</span>
+              <span class="text-[14.5px] font-bold text-charcoal block mt-0.5" data-text="kakaoAccount">myliveart@naver.com</span>
+            </div>
+            <span class="px-3 py-1.5 rounded-lg bg-[#FEE500] text-[#191919] text-xs font-bold shrink-0 ml-2">복사·연결</span>
+          </button>
+        </div>
+
+        <!-- 인쇄용 QR코드 생성기 -->
+        <div class="bg-surface rounded-3xl p-5 shadow-card border border-borderWarm space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-gold"></span>
+            <h2 class="font-serif text-base font-bold text-charcoal">인쇄용 QR코드 생성기</h2>
+          </div>
+          <p class="text-xs text-muted leading-relaxed break-keep">
+            포스터, 안내문, 학원 입구·명함에 바로 인쇄하실 수 있는 고해상도 QR 카드입니다. 깃허브 페이지 주소를 입력해 실시간으로 생성·저장할 수 있습니다.
+          </p>
+
+          <div class="flex gap-2">
+            <input id="inline-qr-input" type="url" placeholder="https://artroot.github.io"
+                   class="flex-1 min-w-0 min-h-[44px] px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-xs text-charcoal focus:outline-none focus:border-crimson">
+            <button onclick="generateInlineQr()" class="min-h-[44px] px-4 py-2 rounded-xl bg-crimsonSoft text-crimson text-xs font-bold hover:bg-crimson hover:text-white transition-colors shrink-0">
+              적용
+            </button>
+          </div>
+
+          <div class="bg-cream p-5 rounded-2xl border border-gold/30 flex flex-col items-center">
+            <div id="inline-qr-box" class="qr-box p-2.5 bg-white rounded-xl shadow-sm"></div>
+            <p class="text-[12px] font-bold text-charcoal mt-3">
+              ART <span class="text-crimson">ROOT</span> 미술학원 통합 안내 사이트
+            </p>
+          </div>
+
+          <button onclick="downloadQrPng('inline-qr-box')" class="w-full min-h-[46px] py-3 rounded-xl bg-crimson text-white text-[13px] font-bold hover:bg-crimsonDark transition-colors flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>인쇄용 QR 카드 저장 (PNG)</span>
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 하단 푸터 (데스크톱용) -->
+    <footer class="hidden sm:block px-5 py-6 border-t border-borderWarm text-center text-[11px] text-muted space-y-1">
+      <p class="font-bold text-charcoal">ART <span class="text-crimson">ROOT</span> 미술학원</p>
+      <p data-text="address">서울 서대문구 모래내로15길 68, 2층 (무료 주차 가능)</p>
+      <p class="pt-1 text-[10px] opacity-75">© ART ROOT Art Academy. All rights reserved.</p>
+    </footer>
+
+    <!-- =========================================================
+         모바일 하단 고정 6단 탭 네비게이션 바 (sm 미만 고정 표시)
+         ========================================================= -->
+    <nav class="sm:hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[540px] z-40 bg-surface/95 backdrop-blur-md border-t border-borderWarm shadow-nav pb-safe" aria-label="하단 주요 메뉴">
+      <div class="grid grid-cols-6 px-0.5 pt-1.5 pb-1">
+        <button onclick="switchTab('home')" data-nav="home" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-crimson font-bold transition-colors">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span class="text-[10px] leading-none">홈</span>
+        </button>
+
+        <button onclick="switchTab('curriculum')" data-nav="curriculum" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-muted font-medium transition-colors">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span class="text-[10px] leading-none">수업·철학</span>
+        </button>
+
+        <button onclick="switchTab('guide')" data-nav="guide" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-muted font-medium transition-colors">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span class="text-[10px] leading-none">원생 안내</span>
+        </button>
+
+        <button onclick="switchTab('makeup')" data-nav="makeup" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-muted font-medium transition-colors">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <path d="M9 14l2 2 4-4"/>
+          </svg>
+          <span class="text-[10px] leading-none">보강 안내</span>
+        </button>
+
+        <button onclick="switchTab('channels')" data-nav="channels" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-muted font-medium transition-colors">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="text-[10px] leading-none">공지·채널</span>
+        </button>
+
+        <button onclick="switchTab('contact')" data-nav="contact" class="bottom-tab-btn flex flex-col items-center justify-center gap-0.5 py-1 text-muted font-medium transition-colors">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span class="text-[10px] leading-none">문의·위치</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       상단 'QR 공유' 모달
+       ========================================================= -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/55 backdrop-blur-[2px] p-5" onclick="closeQrModal()">
+    <div class="bg-surface rounded-3xl w-full max-w-[360px] p-6 text-center shadow-xl space-y-4 border border-borderWarm" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <span class="font-serif text-base font-bold text-charcoal">ART <span class="text-crimson">ROOT</span> 통합 안내 QR</span>
+        <button onclick="closeQrModal()" class="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-cream hover:text-charcoal" aria-label="닫기">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bg-cream p-4 rounded-2xl border border-gold/30 flex flex-col items-center">
+        <div id="modal-qr-box" class="qr-box p-2 bg-white rounded-xl"></div>
+      </div>
+
+      <p class="text-xs text-muted leading-relaxed">
+        스마트폰 카메라로 스캔하면<br>아트루트 미술학원 통합 안내 페이지로 연결됩니다.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="copyCurrentUrl()" class="min-h-[44px] py-2.5 rounded-xl bg-crimsonSoft text-crimson text-xs font-bold hover:bg-crimson/15 transition-colors">
+          링크 복사
+        </button>
+        <button onclick="downloadQrPng('modal-qr-box')" class="min-h-[44px] py-2.5 rounded-xl bg-crimson text-white text-xs font-bold hover:bg-crimsonDark transition-colors">
+          QR 저장 (PNG)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       카카오톡 학원 전용계정 연결 모달 (myliveart@naver.com)
+       ========================================================= -->
+  <div id="kakao-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-charcoal/55 backdrop-blur-[2px] p-0 sm:p-5" onclick="closeKakaoModal()">
+    <div class="bg-surface rounded-t-3xl sm:rounded-3xl w-full max-w-[420px] p-6 shadow-xl space-y-4 border border-borderWarm" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEE500]/60 text-[#3C1E1E] text-[11px] font-bold">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3C6.477 3 2 6.463 2 10.73c0 2.75 1.816 5.163 4.544 6.53-.197.736-.716 2.668-.82 3.08-.128.508.187.501.394.364.162-.108 2.578-1.747 3.62-2.454.725.106 1.482.163 2.262.163 5.523 0 10-3.463 10-7.683C22 6.463 17.523 3 12 3z"/>
+          </svg>
+          카카오톡 학원 전용계정
+        </span>
+        <button onclick="closeKakaoModal()" class="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-cream hover:text-charcoal" aria-label="닫기">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-cream border border-borderWarm flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="text-[10.5px] font-medium text-muted block">이메일/ID로 친구 추가 계정</span>
+          <strong class="text-[15.5px] font-bold text-charcoal select-all break-all" data-text="kakaoAccount">myliveart@naver.com</strong>
+        </div>
+        <button id="kakao-copy-btn" onclick="copyKakaoId()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-crimson text-white text-xs font-bold hover:bg-crimsonDark transition-colors shrink-0">
+          복사하기
+        </button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-goldSoft/70 border border-gold/30 space-y-2.5 text-left">
+        <p class="text-xs font-bold text-charcoal">카카오톡 친구 추가 방법 (3단계)</p>
+        <ol class="space-y-2 text-xs text-charcoal leading-relaxed">
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-crimson text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <span>카카오톡 <strong>친구 탭</strong> → 상단 <strong>[친구 추가]</strong> 아이콘 클릭</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-crimson text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <span><strong>[이메일/ID로 추가]</strong>에 <strong>myliveart@naver.com</strong> 붙여넣기</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="w-5 h-5 rounded-full bg-crimson text-white text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <span>친구 추가 후 채팅으로 보강·픽업·결제창 편하게 문의하세요!</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="copyKakaoId()" class="min-h-[46px] py-3 rounded-xl bg-[#FEE500] text-[#191919] text-xs font-bold flex items-center justify-center gap-1.5 hover:brightness-95 transition-all">
+          <span>계정 다시 복사</span>
+        </button>
+        <a data-bind="mailtoLink" href="mailto:myliveart@naver.com" class="min-h-[46px] py-3 rounded-xl bg-cream border border-borderWarm text-charcoal text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-goldSoft transition-colors">
+          <span>이메일 보내기</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       픽업 안내 지도 크게 보기 모달
+       ========================================================= -->
+  <div id="pickup-zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/70 backdrop-blur-[2px] p-4" onclick="closePickupZoomModal()">
+    <div class="bg-surface rounded-3xl w-full max-w-[520px] p-4 sm:p-5 shadow-xl space-y-3 border border-borderWarm" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-serif text-base font-bold text-charcoal block">아트루트 픽업 안내 지도</span>
+          <span class="text-[11px] text-muted">하교 · 하원 · 돌봄 학생 안전 인솔 구역</span>
+        </div>
+        <button onclick="closePickupZoomModal()" class="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-cream hover:text-charcoal" aria-label="닫기">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="pickup-zoom-content" class="rounded-2xl overflow-hidden border border-gold/40 bg-cream"></div>
+      <p class="text-[11.5px] text-center font-semibold text-forest">
+        ※ 주요 기관 외 도보 10분 거리는 모두 픽업 가능합니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-8 left-1/2 -translate-x-1/2 z-[60] bg-charcoal text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+    복사되었습니다.
+  </div>
+
+  <script>
+    /* =====================================================================
+       [원장님 전용 간편 설정 - SITE_CONFIG]
+       GitHub Pages 저장소에 index.html과 함께 logo.png, banner.png,
+       pickup-map.png 파일을 올리면 자동으로 실제 이미지가 적용됩니다.
+       ===================================================================== */
+    const SITE_CONFIG = {
+      academyName: 'ART ROOT 미술학원',
+      slogan: '나만의 생각을 만드는 시간',
+      subSlogan: 'AI 시대 창의 융합 미술',
+      phone: '010-5665-1011',
+      kakaoAccount: 'myliveart@naver.com',
+      address: '서울 서대문구 모래내로15길 68, 2층 (무료 주차 가능)',
+      blogUrl: 'https://m.blog.naver.com/mypictureart',
+      blogProgramUrl: 'https://m.blog.naver.com/mypictureart?categoryNo=45&tab=1&trackingCode=blog_bloghome#contentslist_block',
+      blogPhilosophyUrl: 'https://m.blog.naver.com/mypictureart/224497935940',
+      blogTimetableUrl: 'https://m.blog.naver.com/mypictureart?categoryNo=26&tab=1&trackingCode=blog_bloghome#contentslist_block',
+      youtubeUrl: 'https://www.youtube.com/@ironman_art',
+      instagramUrl: 'https://www.instagram.com/artroot2017',
+      instagramId: 'artroot2017',
+      naverMapUrl: 'https://map.naver.com/p/search/서울 서대문구 모래내로15길 68',
+      kakaoMapUrl: 'https://map.kakao.com/link/search/서울 서대문구 모래내로15길 68',
+      logoImage: './logo.png',
+      bannerImage: './banner.png',
+      pickupMapImage: './pickup-map.png'
+    };
+
+    /* ---------------------------------------------------------------------
+       픽업 기관 좌표 및 도보 경로 데이터
+       --------------------------------------------------------------------- */
+    const PICKUP_LOCATIONS = {
+      'joeun': {
+        name: '조은 유치원 · 늘품 자연 어린이집',
+        note: '조은 유치원 후문 및 늘품 자연 어린이집에서 도보 안전 인솔',
+        route: 'M 342 58 L 342 98 L 194 90 L 194 176 L 222 176'
+      },
+      'saena': {
+        name: '새나 유치원(어린이집)',
+        note: '새나 유치원·어린이집에서 아트루트까지 도보 안전 인솔',
+        route: 'M 356 196 L 356 154 L 222 154 L 222 176'
+      },
+      'garam': {
+        name: '가람 어린이집',
+        note: '가람 어린이집에서 가재울초 방면으로 도보 안전 인솔',
+        route: 'M 42 184 L 42 154 L 194 154 L 194 176 L 222 176'
+      },
+      'gajaeul-kinder': {
+        name: '가재울 병설 유치원',
+        note: '가재울 병설 유치원 바로 앞 아트루트 도보 안전 인솔',
+        route: 'M 138 184 L 194 184 L 222 176'
+      },
+      'gajaeul-elem': {
+        name: '가재울 초등학교 (정문·하원·돌봄)',
+        note: '하교·하원·교내 돌봄교실 안전 인솔 지원',
+        route: 'M 138 222 L 194 222 L 194 176 L 222 176'
+      },
+      'gajaeul-daycare': {
+        name: '가재울 어린이집',
+        note: '가재울 어린이집에서 아트루트까지 도보 안전 인솔',
+        route: 'M 152 300 L 194 300 L 194 176 L 222 176'
+      },
+      'dongbang': {
+        name: '동방 어린이집',
+        note: '동방 어린이집에서 아트루트까지 도보 안전 인솔',
+        route: 'M 56 374 L 194 374 L 194 176 L 222 176'
+      },
+      'goun': {
+        name: '고운 햇살 어린이집',
+        note: '고운 햇살 어린이집에서 아트루트까지 도보 안전 인솔',
+        route: 'M 214 372 L 194 372 L 194 176 L 222 176'
+      }
+    };
+
+    let isPickupImageLoaded = false;
+
+    /* ---------------------------------------------------------------------
+       인터랙티브 픽업 안내 SVG 지도 (브랜드 컬러 테마)
+       --------------------------------------------------------------------- */
+    function buildInteractivePickupSvg(prefix) {
+      return `
+        <svg viewBox="0 0 420 430" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg" aria-label="아트루트 픽업 안내 지도">
+          <rect x="0" y="0" width="420" height="430" fill="#FAF4E8"/>
+
+          <!-- 슬레이트-틸 블록들 -->
+          <polygon points="16,18 96,18 134,88 16,94" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+          <polygon points="122,18 404,18 404,104 224,98 166,76" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+
+          <polygon points="16,112 142,106 164,148 16,148" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+          <polygon points="180,104 290,114 286,148 186,148" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+          <polygon points="302,114 384,114 382,148 298,148" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+
+          <polygon points="16,162 164,162 172,240 16,240" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+          <!-- 가재울 초등학교 캠퍼스 -->
+          <rect x="64" y="168" width="96" height="66" rx="6" fill="#EDF2F5" stroke="#B68C48" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+          <!-- 중앙 아트루트 하이라이트 블록 -->
+          <polygon points="198,162 288,162 278,240 198,228" fill="#A61B3C" stroke="#C9A462" stroke-width="2.2"/>
+
+          <polygon points="298,162 384,162 372,248 286,236" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+
+          <!-- 우측 세이지 그린 공원 녹지대 -->
+          <polygon points="392,114 404,114 404,312 356,312 388,200" fill="#B5C9A2" stroke="#9EB589" stroke-width="1"/>
+          <polygon points="350,326 404,326 404,390 326,390" fill="#B5C9A2" stroke="#9EB589" stroke-width="1"/>
+
+          <polygon points="16,252 172,252 172,344 102,354 16,342" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+          <polygon points="198,242 362,262 332,356 268,366 198,322" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+
+          <polygon points="16,356 102,366 172,358 172,396 16,396" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+          <polygon points="198,342 268,376 320,370 312,396 198,396" fill="#9BB3BF" stroke="#88A2AF" stroke-width="1"/>
+
+          <!-- 최하단 녹지 띠 -->
+          <rect x="16" y="404" width="156" height="14" rx="2" fill="#2F5A24"/>
+          <rect x="198" y="404" width="206" height="14" rx="2" fill="#2F5A24"/>
+
+          <!-- 동적 도보 경로 선 -->
+          <path id="${prefix}-route-path" d="" fill="none" stroke="#A61B3C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="route-animated" style="display:none;"/>
+
+          <!-- 아트루트 메인 핀 & 라벨 -->
+          <g>
+            <circle cx="222" cy="176" r="10" fill="#7AC423" class="artroot-pulse"/>
+            <circle cx="222" cy="176" r="9.5" fill="#FFFFFF" stroke="#C9A462" stroke-width="1.5"/>
+            <circle cx="222" cy="176" r="6" fill="#2F5A24"/>
+            <text x="242" y="198" font-size="16" font-weight="800" fill="#FFFFFF" font-family="Pretendard, sans-serif">아트루트</text>
+            <text x="242" y="214" font-size="9.5" font-weight="600" fill="#FBF4E4" font-family="Pretendard, sans-serif">ART ROOT</text>
+          </g>
+
+          <!-- 픽업 기관 핀들 -->
+          <g class="cursor-pointer" onclick="selectPickupLocation('joeun')">
+            <circle id="${prefix}-pin-joeun" cx="342" cy="58" r="7" fill="#FFFFFF" stroke="#2F5A24" stroke-width="2.5"/>
+            <text x="320" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#24211E" font-family="Pretendard, sans-serif">조은 유치원 · 늘품 자연 어린이집</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectPickupLocation('saena')">
+            <circle id="${prefix}-pin-saena" cx="356" cy="196" r="7" fill="#FFFFFF" stroke="#2F5A24" stroke-width="2.5"/>
+            <text x="350" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#24211E" font-family="Pretendard, sans-serif">새나 유치원</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectPickupLocation('garam')">
+            <circle id="${prefix}-pin-garam" cx="42" cy="184" r="7" fill="#FFFFFF" stroke="#2F5A24" stroke-width="2.5"/>
+            <text x="48" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#24211E" font-family="Pretendard, sans-serif">가람 어린이집</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectPickupLocation('gajaeul-kinder')">
+            <circle id="${prefix}-pin-gajaeul-kinder" cx="138" cy="184" r="7" fill="#FFFFFF" stroke="#2F5A24" stroke-width="2.5"/>
+            <text x="130" y="201" text-anchor="middle" font-size="10.5" font-weight="700" fill="#24211E" font-family="Pretendard, sans-serif">가재울 병설 유치원</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectPickupLocation('gajaeul-elem')">
+            <circle id="${prefix}-pin-gajaeul-elem" cx="138" cy="222" r="7" fill="#FFFFFF" stroke="#A61B3C" stroke-width="2.5"/>
+            <text x="114" y="226" text-anchor="middle" font-size="12" font-weight="800" fill="#24211E" font-family="Pretendard, sans-serif">가재울 초등학교</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectPickupLocation('gajaeul-daycare')">
+            <circle id="${prefix}-pin-gajaeul-daycare" cx="152" cy="300" r="7" fill="#FFFFFF" stroke="#2F5A24" stroke-width="2.5"/>
+            <text x="140" y="319" text-anchor="middle" font-size="11" font-weight="700" fill="#24211E" font-family="Pretendard, sans-serif">가재울 어린이집</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectPickupLocation('dongbang')">
+            <circle id="${prefix}-pin-dongbang" cx="56" cy="374" r="7" fill="#FFFFFF" stroke="#2F5A24" stroke-width="2.5"/>
+            <text x="64" y="392" text-anchor="middle" font-size="11" font-weight="700" fill="#24211E" font-family="Pretendard, sans-serif">동방 어린이집</text>
+          </g>
+
+          <g class="cursor-pointer" onclick="selectPickupLocation('goun')">
+            <circle id="${prefix}-pin-goun" cx="214" cy="372" r="7" fill="#FFFFFF" stroke="#2F5A24" stroke-width="2.5"/>
+            <text x="242" y="391" text-anchor="middle" font-size="11" font-weight="700" fill="#24211E" font-family="Pretendard, sans-serif">고운햇살 어린이집</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function initPickupMap() {
+      const slot = document.getElementById('pickup-map-slot');
+      if (!slot) return;
+
+      if (SITE_CONFIG.pickupMapImage && SITE_CONFIG.pickupMapImage.trim() !== '') {
+        const img = document.createElement('img');
+        img.src = SITE_CONFIG.pickupMapImage;
+        img.alt = '아트루트 픽업 안내 지도';
+        img.className = 'w-full h-auto block cursor-zoom-in';
+        img.onclick = openPickupZoomModal;
+        img.onload = function() { isPickupImageLoaded = true; };
+        img.onerror = function() {
+          isPickupImageLoaded = false;
+          slot.innerHTML = buildInteractivePickupSvg('main');
+        };
+        slot.innerHTML = '';
+        slot.appendChild(img);
+      } else {
+        isPickupImageLoaded = false;
+        slot.innerHTML = buildInteractivePickupSvg('main');
+      }
+    }
+
+    function selectPickupLocation(locId) {
+      const loc = PICKUP_LOCATIONS[locId];
+      if (!loc) return;
+
+      document.querySelectorAll('.pickup-chip').forEach(chip => {
+        if (chip.getAttribute('data-loc') === locId) {
+          chip.classList.remove('bg-cream', 'text-charcoal', 'border-borderWarm');
+          chip.classList.add('bg-crimson', 'text-white', 'border-crimson');
+        } else {
+          chip.classList.remove('bg-crimson', 'text-white', 'border-crimson');
+          chip.classList.add('bg-cream', 'text-charcoal', 'border-borderWarm');
+        }
+      });
+
+      const statusText = document.getElementById('pickup-status-text');
+      const statusBadge = document.getElementById('pickup-status-badge');
+      if (statusText) statusText.innerHTML = `<strong class="text-charcoal">${loc.name}</strong> · ${loc.note}`;
+      if (statusBadge) statusBadge.classList.remove('hidden');
+
+      ['main', 'zoom'].forEach(prefix => {
+        const routePath = document.getElementById(`${prefix}-route-path`);
+        if (routePath) {
+          routePath.setAttribute('d', loc.route);
+          routePath.style.display = 'block';
+        }
+        Object.keys(PICKUP_LOCATIONS).forEach(key => {
+          const pin = document.getElementById(`${prefix}-pin-${key}`);
+          if (pin) {
+            if (key === locId) {
+              pin.setAttribute('fill', '#A61B3C');
+              pin.setAttribute('stroke', '#FFFFFF');
+              pin.setAttribute('r', '8.5');
+            } else {
+              pin.setAttribute('fill', '#FFFFFF');
+              pin.setAttribute('stroke', key === 'gajaeul-elem' ? '#A61B3C' : '#2F5A24');
+              pin.setAttribute('r', '7');
+            }
+          }
+        });
+      });
+    }
+
+    function goToPickupMap() {
+      switchTab('guide');
+      setTimeout(() => {
+        const sec = document.getElementById('pickup-map-section');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+
+    function openPickupZoomModal() {
+      const modal = document.getElementById('pickup-zoom-modal');
+      const content = document.getElementById('pickup-zoom-content');
+      if (!modal || !content) return;
+
+      if (isPickupImageLoaded && SITE_CONFIG.pickupMapImage) {
+        content.innerHTML = `<img src="${SITE_CONFIG.pickupMapImage}" alt="아트루트 픽업 안내 지도 확대" class="w-full h-auto block">`;
+      } else {
+        content.innerHTML = buildInteractivePickupSvg('zoom');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePickupZoomModal() {
+      const modal = document.getElementById('pickup-zoom-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ---------------------------------------------------------------------
+       보강 안내 탭 과정 필터
+       --------------------------------------------------------------------- */
+    function filterMakeup(course) {
+      document.querySelectorAll('.makeup-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === course;
+        if (active) {
+          btn.classList.remove('bg-surface', 'border', 'border-borderWarm', 'text-charcoal', 'font-semibold');
+          btn.classList.add('bg-forest', 'text-white', 'font-bold', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-forest', 'text-white', 'font-bold', 'shadow-sm');
+          btn.classList.add('bg-surface', 'border', 'border-borderWarm', 'text-charcoal', 'font-semibold');
+        }
+      });
+
+      const grid = document.getElementById('makeup-cards-grid');
+      if (course === 'all') {
+        grid.classList.add('sm:grid-cols-2');
+      } else {
+        grid.classList.remove('sm:grid-cols-2');
+      }
+
+      document.querySelectorAll('.makeup-card').forEach(card => {
+        if (course === 'all' || card.getAttribute('data-course') === course) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       공식 로고 인라인 SVG 폴백 (크림슨·골드 이중 링 + 라임·포레스트 잎)
+       --------------------------------------------------------------------- */
+    const OFFICIAL_LOGO_SVG = `
+      <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="ART ROOT 공식 로고">
+        <circle cx="100" cy="100" r="98" fill="#FAF4E8"/>
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#B68C48" stroke-width="11"/>
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#A61B3C" stroke-width="7.5"/>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="#B68C48" stroke-width="3.2"/>
+        <path d="M98 42 C72 44, 54 64, 50 92 C46 124, 66 150, 98 152 C122 153, 140 140, 148 122 C132 132, 114 126, 108 112 C102 98, 110 80, 126 70 C134 65, 142 64, 148 64 C138 50, 120 42, 98 42 Z"
+              fill="#7AC423" stroke="#2F5A24" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M55 76 L62 66 L64 74 M72 54 L82 47 L81 55 M118 76 L124 80 L115 84 M110 88 L117 91 L109 95"
+              fill="#7AC423" stroke="#2F5A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M76 112 Q84 134 114 146" fill="none" stroke="#B5E550" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+        <path d="M114 126 C122 118, 130 104, 142 104 C154 104, 158 116, 154 128 C149 140, 134 142, 122 136 Z"
+              fill="#2F5A24" stroke="#1E3C16" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M148 106 Q158 94 156 80 L162 80 Q164 96 153 110 Z"
+              fill="#2F5A24" stroke="#1E3C16" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="141" cy="112" rx="4.5" ry="2.2" transform="rotate(-18 141 112)" fill="#7AC423" opacity="0.65"/>
+        <path d="M74 68 L82 81" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round"/>
+        <path d="M98 74 L89 81" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round"/>
+        <path d="M65 98 Q82 83 92 106" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    /* ---------------------------------------------------------------------
+       공식 대표 배너 폴백
+       --------------------------------------------------------------------- */
+    const OFFICIAL_BANNER_FALLBACK = `
+      <div class="relative w-full bg-creamDeep px-5 py-6 overflow-hidden select-none">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" viewBox="0 0 520 210" preserveAspectRatio="none">
+          <path d="M-10 45 Q40 20 85 5" fill="none" stroke="#DFCBB0" stroke-width="16" stroke-linecap="round" opacity="0.5"/>
+          <path d="M440 10 Q485 35 530 65" fill="none" stroke="#DFCBB0" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="48" cy="168" r="5" fill="#A61B3C" opacity="0.75"/>
+          <circle cx="58" cy="175" r="2.5" fill="#A61B3C" opacity="0.6"/>
+          <circle cx="472" cy="48" r="4" fill="#B68C48" opacity="0.45"/>
+          <circle cx="465" cy="168" r="14" fill="#DFCBB0" opacity="0.4"/>
+        </svg>
+        <div class="absolute top-3 left-3 w-11 h-11 border-t-2 border-l-2 border-gold/80 pointer-events-none"></div>
+        <div class="absolute top-3 right-3 w-11 h-11 border-t-2 border-r-2 border-crimson/80 pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 w-11 h-11 border-b-2 border-l-2 border-crimson/80 pointer-events-none"></div>
+        <div class="absolute bottom-3 right-3 w-11 h-11 border-b-2 border-r-2 border-gold/80 pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center justify-center gap-4 sm:gap-5 py-1.5">
+          <div class="w-[86px] h-[86px] sm:w-[96px] sm:h-[96px] rounded-full shrink-0 shadow-sm">
+            ${OFFICIAL_LOGO_SVG}
+          </div>
+          <div class="text-left min-w-0">
+            <h1 class="text-[20px] sm:text-[23px] font-extrabold tracking-tight text-charcoal leading-tight">
+              ART <span class="text-crimson">ROOT</span> 미술학원
+            </h1>
+            <p class="text-[14px] sm:text-[15.5px] font-bold text-charcoal/90 mt-1.5 tracking-tight">
+              나만의 생각을 만드는 시간
+            </p>
+            <p class="text-[12px] sm:text-[13px] font-semibold text-muted mt-1">
+              AI 시대 창의 융합 미술
+            </p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    /* ---------------------------------------------------------------------
+       초기화
+       --------------------------------------------------------------------- */
+    function initSite() {
+      // 1. 로고 렌더링
+      document.querySelectorAll('.logo-slot').forEach(slot => {
+        if (SITE_CONFIG.logoImage && SITE_CONFIG.logoImage.trim() !== '') {
+          const img = document.createElement('img');
+          img.src = SITE_CONFIG.logoImage;
+          img.alt = SITE_CONFIG.academyName + ' 로고';
+          img.className = 'w-full h-full object-cover';
+          img.onerror = function() { slot.innerHTML = OFFICIAL_LOGO_SVG; };
+          slot.innerHTML = '';
+          slot.appendChild(img);
+        } else {
+          slot.innerHTML = OFFICIAL_LOGO_SVG;
+        }
+      });
+
+      // 2. 배너 렌더링
+      const bannerSlot = document.getElementById('hero-banner-slot');
+      if (bannerSlot) {
+        if (SITE_CONFIG.bannerImage && SITE_CONFIG.bannerImage.trim() !== '') {
+          const img = document.createElement('img');
+          img.src = SITE_CONFIG.bannerImage;
+          img.alt = SITE_CONFIG.academyName + ' 공식 대표 배너';
+          img.className = 'w-full h-auto block';
+          img.onerror = function() { bannerSlot.innerHTML = OFFICIAL_BANNER_FALLBACK; };
+          bannerSlot.innerHTML = '';
+          bannerSlot.appendChild(img);
+        } else {
+          bannerSlot.innerHTML = OFFICIAL_BANNER_FALLBACK;
+        }
+      }
+
+      // 3. 텍스트 바인딩
+      document.querySelectorAll('[data-text]').forEach(el => {
+        const key = el.getAttribute('data-text');
+        if (SITE_CONFIG[key]) el.textContent = SITE_CONFIG[key];
+      });
+
+      // 4. 링크 바인딩
+      document.querySelectorAll('[data-bind="blogUrl"]').forEach(el => el.href = SITE_CONFIG.blogUrl);
+      document.querySelectorAll('[data-bind="blogProgramUrl"]').forEach(el => el.href = SITE_CONFIG.blogProgramUrl);
+      document.querySelectorAll('[data-bind="blogPhilosophyUrl"]').forEach(el => el.href = SITE_CONFIG.blogPhilosophyUrl);
+      document.querySelectorAll('[data-bind="blogTimetableUrl"]').forEach(el => el.href = SITE_CONFIG.blogTimetableUrl);
+      document.querySelectorAll('[data-bind="instagramUrl"]').forEach(el => el.href = SITE_CONFIG.instagramUrl);
+      document.querySelectorAll('[data-bind="youtubeUrl"]').forEach(el => el.href = SITE_CONFIG.youtubeUrl);
+      document.querySelectorAll('[data-bind="telLink"]').forEach(el => el.href = 'tel:' + SITE_CONFIG.phone);
+      document.querySelectorAll('[data-bind="naverMapUrl"]').forEach(el => el.href = encodeURI(SITE_CONFIG.naverMapUrl));
+      document.querySelectorAll('[data-bind="kakaoMapUrl"]').forEach(el => el.href = encodeURI(SITE_CONFIG.kakaoMapUrl));
+      document.querySelectorAll('[data-bind="mailtoLink"]').forEach(el => el.href = 'mailto:' + SITE_CONFIG.kakaoAccount);
+
+      // 5. QR코드 & 픽업 지도 초기화
+      const defaultUrl = getShareUrl();
+      const qrInput = document.getElementById('inline-qr-input');
+      if (qrInput) qrInput.value = defaultUrl;
+      renderQrCode('inline-qr-box', defaultUrl);
+      initPickupMap();
+    }
+
+    function getShareUrl() {
+      return window.location.href.startsWith('http') ? window.location.href : 'https://artroot.github.io';
+    }
+
+    /* ---------------------------------------------------------------------
+       6단 탭 전환 (상단 탭 바 & 하단 모바일 바 동기화)
+       --------------------------------------------------------------------- */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      // 상단 탭 동기화
+      document.querySelectorAll('.top-tab-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-nav') === tabId;
+        const indicator = btn.querySelector('.top-indicator');
+        if (isSelected) {
+          btn.classList.remove('text-muted', 'font-medium');
+          btn.classList.add('text-crimson', 'font-bold');
+          if (indicator) indicator.classList.remove('hidden');
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } else {
+          btn.classList.remove('text-crimson', 'font-bold');
+          btn.classList.add('text-muted', 'font-medium');
+          if (indicator) indicator.classList.add('hidden');
+        }
+      });
+
+      // 모바일 하단 탭 동기화
+      document.querySelectorAll('.bottom-tab-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-nav') === tabId;
+        if (isSelected) {
+          btn.classList.remove('text-muted', 'font-medium');
+          btn.classList.add('text-crimson', 'font-bold');
+        } else {
+          btn.classList.remove('text-crimson', 'font-bold');
+          btn.classList.add('text-muted', 'font-medium');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------------------------------------------------------------------
+       카카오톡 학원 전용계정 연결 모달
+       --------------------------------------------------------------------- */
+    function openKakaoConnection() {
+      copyText(SITE_CONFIG.kakaoAccount, '학원 카카오톡 계정이 복사되었습니다.');
+      const copyBtn = document.getElementById('kakao-copy-btn');
+      if (copyBtn) copyBtn.textContent = '복사 완료!';
+
+      const modal = document.getElementById('kakao-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function copyKakaoId() {
+      copyText(SITE_CONFIG.kakaoAccount, 'myliveart@naver.com 복사 완료!');
+      const copyBtn = document.getElementById('kakao-copy-btn');
+      if (copyBtn) {
+        copyBtn.textContent = '복사 완료!';
+        setTimeout(() => { copyBtn.textContent = '복사하기'; }, 2000);
+      }
+    }
+
+    function closeKakaoModal() {
+      const modal = document.getElementById('kakao-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ---------------------------------------------------------------------
+       QR코드 생성 및 고해상도 인쇄용 PNG 저장
+       --------------------------------------------------------------------- */
+    function renderQrCode(containerId, urlText) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+
+      try {
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(container, {
+            text: urlText || 'https://artroot.github.io',
+            width: 184,
+            height: 184,
+            colorDark: '#24211E',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          container.innerHTML = '<p class="text-xs text-muted py-8 px-4">오프라인 상태에서는 QR 미리보기가 제한됩니다.</p>';
+        }
+      } catch (e) {
+        container.innerHTML = '<p class="text-xs text-muted py-8 px-4">QR코드를 불러오지 못했습니다.</p>';
+      }
+    }
+
+    function generateInlineQr() {
+      const input = document.getElementById('inline-qr-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('QR코드로 만들 주소를 입력해 주세요.');
+        return;
+      }
+      renderQrCode('inline-qr-box', val);
+      showToast('QR코드가 업데이트되었습니다.');
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      renderQrCode('modal-qr-box', getShareUrl());
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadQrPng(containerId) {
+      try {
+        const container = document.getElementById(containerId);
+        const canvas = container.querySelector('canvas');
+        const img = container.querySelector('img');
+
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = 480;
+        exportCanvas.height = 580;
+        const ctx = exportCanvas.getContext('2d');
+
+        ctx.fillStyle = '#FAF4E8';
+        ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+        ctx.strokeStyle = '#B68C48';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(14, 14, 452, 552);
+        ctx.strokeStyle = '#A61B3C';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(22, 22, 436, 536);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(54, 44, 372, 372);
+
+        const drawAndSave = (source) => {
+          ctx.drawImage(source, 70, 60, 340, 340);
+
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 28px sans-serif';
+          ctx.fillStyle = '#24211E';
+          ctx.fillText('ART ROOT 미술학원', 240, 464);
+
+          ctx.fillStyle = '#A61B3C';
+          ctx.font = '600 19px sans-serif';
+          ctx.fillText('통합 안내 사이트', 240, 498);
+
+          ctx.fillStyle = '#69605A';
+          ctx.font = '15px sans-serif';
+          ctx.fillText('카메라로 스캔해 수업 · 보강 · 픽업을 확인하세요', 240, 534);
+
+          const link = document.createElement('a');
+          link.download = 'artroot-qr.png';
+          link.href = exportCanvas.toDataURL('image/png');
+          link.click();
+          showToast('인쇄용 QR 카드(artroot-qr.png)가 저장되었습니다.');
+        };
+
+        if (canvas) {
+          drawAndSave(canvas);
+        } else if (img && img.complete) {
+          drawAndSave(img);
+        } else {
+          showToast('QR 이미지를 준비 중입니다. 잠시 후 다시 눌러주세요.');
+        }
+      } catch (err) {
+        showToast('QR 저장 중 오류가 발생했습니다.');
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       클립보드 복사 및 토스트 알림
+       --------------------------------------------------------------------- */
+    function copyText(text, successMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('복사에 실패했습니다.');
+      }
+    }
+
+    function copyAddress() {
+      copyText('서울 서대문구 모래내로15길 68, 2층', '주소가 복사되었습니다.');
+    }
+
+    function copyCurrentUrl() {
+      copyText(getShareUrl(), '사이트 링크가 복사되었습니다.');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', initSite);
+  </script>
+</body>
+</html>
